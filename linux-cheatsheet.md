@@ -1,9 +1,9 @@
 # 🐧 Linux Commands Cheat Sheet
 
-> **484+ commands** · har command ki short Roman Urdu explanation + ready-to-use examples.  
-> Search karne ke liye `Ctrl+F` use karo. ⚠ matlab command khatarnaak ho sakti hai.
+> **484+ commands** · each command explained in plain English with ready-to-use examples.  
+> Press `Ctrl+F` to search. ⚠ marks commands that can be dangerous.
 
-## 📑 Fehrist (Contents)
+## 📑 Contents
 
 - [Files & Directories](#files-directories) (39)
 - [Text Processing & Editing](#text-processing-editing) (45)
@@ -25,16 +25,16 @@
 ## Files & Directories
 
 ### `ls`
-Folder ki files/folders ki list dikhata hai. -l detail, -a hidden files, -h readable size.
+Lists files and folders in a directory. -l for details, -a for hidden files, -h for human-readable sizes.
 
 ```bash
 ls
 ls -la  # hidden files + permissions
-ls -lh /home  # sizes KB/MB mein
+ls -lh /home  # sizes in KB/MB
 ```
 
 ### `cd`
-Directory change karta hai. .. matlab ek level upar, ~ matlab home, - matlab pichli directory.
+Changes the current directory. .. goes up one level, ~ is home, - is the previous directory.
 
 ```bash
 cd /home/user
@@ -44,14 +44,14 @@ cd -
 ```
 
 ### `pwd`
-Abhi aap kis folder mein ho uska full path batata hai.
+Prints the full path of the directory you are currently in.
 
 ```bash
 pwd
 ```
 
 ### `mkdir`
-Naya folder banata hai. -p se nested folders ek saath ban jate hain.
+Creates a new directory. -p creates nested directories in one go.
 
 ```bash
 mkdir newdir
@@ -60,7 +60,7 @@ mkdir -m 755 public
 ```
 
 ### `touch`
-Khali file banata hai ya existing file ka timestamp update karta hai.
+Creates an empty file, or updates the timestamp of an existing one.
 
 ```bash
 touch file.txt
@@ -69,16 +69,16 @@ touch -t 202401010000 oldfile.txt
 ```
 
 ### `cp`
-File/folder copy karta hai. Folder ke liye -r lagana zaroori hai.
+Copies files or directories. Use -r for directories.
 
 ```bash
 cp file.txt backup/
 cp -r directory/ backup/
-cp -p file.txt preserved.txt  # permissions/time same rakhta hai
+cp -p file.txt preserved.txt  # keep permissions/timestamps
 ```
 
 ### `mv`
-File move ya rename karta hai (dono kaam ek hi command se).
+Moves or renames files (both jobs use the same command).
 
 ```bash
 mv old.txt new.txt
@@ -87,16 +87,16 @@ mv *.txt archive/
 ```
 
 ### `rm`
-⚠ File/folder delete karta hai. Recycle bin nahi hota, wapas nahi aata! -r folder, -f force, -i pooch kar.
+⚠ Deletes files or directories. There is no recycle bin, so it cannot be undone. -r recursive, -f force, -i ask first.
 
 ```bash
 rm file.txt
-rm -rf directory/  # ⚠ khatarnaak, double check karo
+rm -rf directory/  # ⚠ dangerous, double-check the path
 rm -i *.txt
 ```
 
 ### `ln`
-Link banata hai. -s symbolic (shortcut jaisa), bina -s hard link.
+Creates links. -s makes a symbolic link (like a shortcut); without -s it makes a hard link.
 
 ```bash
 ln -s /usr/bin/python3 python
@@ -105,7 +105,7 @@ ln -sf /new/path link
 ```
 
 ### `cat`
-File ka content screen par print karta hai ya kayi files ko jorta hai.
+Prints a file's contents to the screen, or concatenates several files.
 
 ```bash
 cat file.txt
@@ -114,16 +114,16 @@ cat file.txt | grep pattern
 ```
 
 ### `less`
-Bari file ko page-by-page dekhta hai. / se search, q se exit.
+Views a large file page by page. Press / to search and q to quit.
 
 ```bash
 less file.txt
-less +F /var/log/app.log  # live follow
+less +F /var/log/app.log  # follow live
 less -N code.py  # line numbers
 ```
 
 ### `more`
-Simple pager, less ka purana aur chota version.
+A simple pager, the older and smaller sibling of less.
 
 ```bash
 more file.txt
@@ -131,16 +131,16 @@ more +10 file.txt
 ```
 
 ### `tree`
-Folder structure ko tree ki shakal mein dikhata hai.
+Shows the directory structure as a tree.
 
 ```bash
 tree
-tree -L 2  # sirf 2 level
-tree -d -L 1  # sirf folders
+tree -L 2  # 2 levels only
+tree -d -L 1  # directories only
 ```
 
 ### `du`
-Disk usage: files/folders kitni jagah le rahe hain.
+Disk usage: how much space files and folders take.
 
 ```bash
 du -sh /home
@@ -149,7 +149,7 @@ du -ah | sort -h
 ```
 
 ### `df`
-Poori disk/partitions mein kitni jagah free hai.
+Shows free and used space on each mounted filesystem.
 
 ```bash
 df -h
@@ -158,7 +158,7 @@ df -i  # inodes
 ```
 
 ### `stat`
-File ki detail: size, permissions, owner, access/modify time.
+Shows detailed file info: size, permissions, owner, access/modify times.
 
 ```bash
 stat file.txt
@@ -167,17 +167,17 @@ stat -f /
 ```
 
 ### `find`
-Files ko naam, type, size, time se dhoondta hai. Bohat powerful.
+Searches for files by name, type, size, time, permissions and more. Very powerful.
 
 ```bash
 find . -name '*.txt'
 find /home -type f -size +100M
-find . -mtime -7  # pichle 7 din
+find . -mtime -7  # modified in last 7 days
 find / -perm -4000 2>/dev/null  # SUID files
 ```
 
 ### `locate`
-Database se bohat tez file search (pehle updatedb chalao).
+Very fast file search using a prebuilt database (run updatedb first).
 
 ```bash
 locate passwd
@@ -186,14 +186,14 @@ locate -c nginx
 ```
 
 ### `updatedb`
-locate ka database refresh karta hai.
+Refreshes the database used by locate.
 
 ```bash
 sudo updatedb
 ```
 
 ### `which`
-Command ka executable path batata hai.
+Shows the path of the executable that would run for a command.
 
 ```bash
 which python
@@ -202,7 +202,7 @@ which ls
 ```
 
 ### `whereis`
-Command ka binary, source aur man page ka location.
+Locates the binary, source and man page of a command.
 
 ```bash
 whereis python
@@ -211,7 +211,7 @@ whereis -m passwd
 ```
 
 ### `file`
-Batata hai file asal mein kis type ki hai (extension par bharosa nahi karta). CTF mein bohat kaam ka.
+Identifies what type a file really is, without trusting its extension. Very useful in CTFs.
 
 ```bash
 file document.pdf
@@ -220,7 +220,7 @@ file -b script.sh
 ```
 
 ### `od`
-File ka octal/hex dump dikhata hai.
+Dumps a file in octal or hex.
 
 ```bash
 od -c file.bin
@@ -228,7 +228,7 @@ od -A x -t x1z file.bin
 ```
 
 ### `mktemp`
-Safe temporary file/folder banata hai.
+Creates a safe temporary file or directory.
 
 ```bash
 mktemp
@@ -236,7 +236,7 @@ mktemp -d
 ```
 
 ### `basename`
-Path se sirf file ka naam nikalta hai.
+Strips the directory part and returns just the file name.
 
 ```bash
 basename /etc/passwd
@@ -244,14 +244,14 @@ basename file.txt .txt
 ```
 
 ### `dirname`
-Path se sirf folder wala hissa nikalta hai.
+Returns only the directory part of a path.
 
 ```bash
 dirname /etc/passwd
 ```
 
 ### `dirs`
-Directory stack dikhata hai (pushd/popd ke saath).
+Shows the directory stack (used with pushd/popd).
 
 ```bash
 pushd /tmp
@@ -260,43 +260,43 @@ popd
 ```
 
 ### `mc`
-Midnight Commander: terminal ka file manager (do panel wala).
+Midnight Commander, a two-panel terminal file manager.
 
 ```bash
 mc
 ```
 
 ### `readlink`
-Symbolic link asal mein kahan point karta hai.
+Shows where a symbolic link points.
 
 ```bash
 readlink link
-readlink -f link  # full resolved path
+readlink -f link  # fully resolved path
 ```
 
 ### `rename`
-Bohat saari files ka naam ek saath badalta hai.
+Renames many files at once using a pattern.
 
 ```bash
 rename 's/.txt/.md/' *.txt
 ```
 
 ### `rmdir`
-Sirf khali folder delete karta hai.
+Removes empty directories only.
 
 ```bash
 rmdir emptydir
 ```
 
 ### `shred`
-⚠ File ko baar baar overwrite karke securely delete karta hai (recover nahi hoti).
+⚠ Securely deletes a file by overwriting it several times, so it cannot be recovered.
 
 ```bash
 shred -u -n 3 secret.txt
 ```
 
 ### `chattr`
-File attributes set karta hai. +i matlab immutable (root bhi delete nahi kar sakta).
+Changes file attributes. +i makes a file immutable (even root cannot delete it).
 
 ```bash
 sudo chattr +i important.conf
@@ -304,28 +304,28 @@ sudo chattr -i important.conf
 ```
 
 ### `lsattr`
-File attributes dekhta hai.
+Lists file attributes.
 
 ```bash
 lsattr file.txt
 ```
 
 ### `cksum`
-File ka CRC checksum nikalta hai integrity check ke liye.
+Prints a CRC checksum, used for integrity checks.
 
 ```bash
 cksum file.txt
 ```
 
 ### `cmp`
-Do files ko byte-by-byte compare karta hai (binary ke liye bhi).
+Compares two files byte by byte (works for binary files too).
 
 ```bash
 cmp file1 file2
 ```
 
 ### `tee`
-Output screen par bhi dikhata hai aur file mein bhi save karta hai.
+Writes output to the screen and to a file at the same time.
 
 ```bash
 ls | tee out.txt
@@ -333,15 +333,15 @@ echo hi | tee -a out.txt  # append
 ```
 
 ### `read`
-User se input leke variable mein rakhta hai (scripts mein).
+Reads user input into a variable (used in scripts).
 
 ```bash
-read -p 'Naam? ' name
+read -p 'Name? ' name
 echo $name
 ```
 
 ### `mtools`
-DOS/FAT disk images ke liye commands ka set: mcopy, mdel, mdir, mmove, mtype, mformat, mlabel, mattrib, mmd, mrd, mdu, mzip waghera.
+A set of tools for DOS/FAT disk images: mcopy, mdel, mdir, mmove, mtype, mformat, mlabel, mattrib, mmd, mrd, mdu, mzip and more.
 
 ```bash
 mdir -i disk.img ::
@@ -353,7 +353,7 @@ mcopy -i disk.img file.txt ::
 ## Text Processing & Editing
 
 ### `grep`
-Text mein pattern/word search karta hai. -i case ignore, -r recursive, -n line number, -v ulta.
+Searches text for a pattern. -i ignore case, -r recursive, -n line numbers, -v invert match.
 
 ```bash
 grep 'pattern' file.txt
@@ -363,30 +363,30 @@ grep -rn 'password' .
 ```
 
 ### `egrep`
-Extended regex wala grep (grep -E jaisa).
+grep with extended regular expressions (same as grep -E).
 
 ```bash
 egrep 'cat|dog' file.txt
 ```
 
 ### `fgrep`
-Fixed string search, regex nahi (grep -F), tez.
+Searches for fixed strings, not regex (same as grep -F). Fast.
 
 ```bash
 fgrep 'a.b' file.txt
 ```
 
 ### `sed`
-Stream editor: find-replace, line delete/print.
+Stream editor: find and replace, delete or print lines.
 
 ```bash
 sed 's/old/new/g' file.txt
 sed -n '10,20p' file.txt
-sed -i.bak 's/old/new/g' file.txt  # file ke andar hi change + backup
+sed -i.bak 's/old/new/g' file.txt  # edit in place + backup
 ```
 
 ### `awk`
-Column/field based text processing language.
+A language for column/field based text processing.
 
 ```bash
 awk '{print $1}' file.txt
@@ -395,14 +395,14 @@ awk '/pattern/ {print $0}' file.txt
 ```
 
 ### `gawk`
-GNU version of awk, same kaam.
+The GNU version of awk, same usage.
 
 ```bash
 gawk '{sum+=$1} END {print sum}' nums.txt
 ```
 
 ### `cut`
-Lines se columns/characters kaat kar nikalta hai.
+Extracts columns or characters from each line.
 
 ```bash
 cut -d: -f1 /etc/passwd
@@ -411,7 +411,7 @@ cut -f2,4 data.tsv
 ```
 
 ### `paste`
-Do files ki lines ko side-by-side jorta hai.
+Joins lines of several files side by side.
 
 ```bash
 paste file1.txt file2.txt
@@ -420,7 +420,7 @@ paste -s file.txt
 ```
 
 ### `sort`
-Lines ko sort karta hai. -n number, -r ulta, -k column.
+Sorts lines. -n numeric, -r reverse, -k sort by column.
 
 ```bash
 sort file.txt
@@ -429,15 +429,15 @@ sort -r -k2 data.txt
 ```
 
 ### `uniq`
-Duplicate lines hatata/gintata hai (pehle sort karo).
+Removes or counts duplicate adjacent lines (sort first).
 
 ```bash
 sort file.txt | uniq
-uniq -c file.txt  # count ke saath
+uniq -c file.txt  # with counts
 ```
 
 ### `tr`
-Characters badalta ya delete karta hai.
+Translates or deletes characters.
 
 ```bash
 tr '[:lower:]' '[:upper:]' < file.txt
@@ -446,7 +446,7 @@ tr -s ' ' < file.txt
 ```
 
 ### `head`
-File ki shuru ki lines (default 10).
+Shows the first lines of a file (10 by default).
 
 ```bash
 head file.txt
@@ -455,7 +455,7 @@ head -c 100 file.txt
 ```
 
 ### `tail`
-File ki aakhri lines. -f se live logs follow karo.
+Shows the last lines of a file. -f follows a live log.
 
 ```bash
 tail file.txt
@@ -464,14 +464,14 @@ tail -n 50 file.txt
 ```
 
 ### `tac`
-cat ka ulta: lines ko akhir se shuru tak print karta hai.
+The reverse of cat: prints lines from last to first.
 
 ```bash
 tac file.txt
 ```
 
 ### `wc`
-Lines, words, bytes gintata hai.
+Counts lines, words and bytes.
 
 ```bash
 wc file.txt
@@ -480,7 +480,7 @@ wc -w *.txt
 ```
 
 ### `diff`
-Do files ka farq dikhata hai.
+Shows the differences between two files.
 
 ```bash
 diff file1.txt file2.txt
@@ -489,21 +489,21 @@ diff -r dir1/ dir2/
 ```
 
 ### `sdiff`
-Do files ko side-by-side compare karta hai.
+Compares two files side by side.
 
 ```bash
 sdiff file1 file2
 ```
 
 ### `diff3`
-Teen files ka comparison/merge.
+Compares or merges three files.
 
 ```bash
 diff3 mine older yours
 ```
 
 ### `patch`
-diff ke changes file par apply (ya revert) karta hai.
+Applies (or reverts) the changes from a diff file.
 
 ```bash
 patch -p1 < update.patch
@@ -512,14 +512,14 @@ patch -R file.txt < diff.patch
 ```
 
 ### `diffstat`
-Patch/diff ka summary (kitni lines badli).
+Summarizes a patch or diff (how many lines changed).
 
 ```bash
 diff -u a b | diffstat
 ```
 
 ### `split`
-Bari file ko chhote tukron mein todta hai.
+Splits a large file into smaller pieces.
 
 ```bash
 split -l 1000 largefile.txt part_
@@ -528,14 +528,14 @@ split -n 5 file.txt
 ```
 
 ### `csplit`
-Pattern ke hisab se file todta hai.
+Splits a file at lines matching a pattern.
 
 ```bash
 csplit file.txt '/pattern/' '{*}'
 ```
 
 ### `join`
-Do files ko common field par jorta hai (database join jaisa).
+Joins two files on a common field (like a database join).
 
 ```bash
 join file1.txt file2.txt
@@ -543,57 +543,57 @@ join -t: file1.txt file2.txt
 ```
 
 ### `comm`
-Do sorted files ki common/unique lines compare karta hai.
+Compares two sorted files: unique and common lines.
 
 ```bash
 comm file1 file2
-comm -12 file1 file2  # sirf common
+comm -12 file1 file2  # common lines only
 ```
 
 ### `fmt`
-Text ko given width mein reformat karta hai.
+Reformats text to a given width.
 
 ```bash
 fmt -w 60 file.txt
 ```
 
 ### `fold`
-Lambi lines ko wrap karta hai.
+Wraps long lines at a given width.
 
 ```bash
 fold -w 80 file.txt
 ```
 
 ### `expand`
-Tabs ko spaces mein badalta hai.
+Converts tabs to spaces.
 
 ```bash
 expand file.txt
 ```
 
 ### `unexpand`
-Spaces ko tabs mein badalta hai.
+Converts spaces to tabs.
 
 ```bash
 unexpand -a file.txt
 ```
 
 ### `col`
-Tabular/escape text ko filter karta hai.
+Filters text for tabular output and strips escape sequences.
 
 ```bash
 man ls | col -b > ls.txt
 ```
 
 ### `colrm`
-Columns remove karta hai.
+Removes columns from text.
 
 ```bash
 colrm 5 10 < file.txt
 ```
 
 ### `column`
-Text ko neat table columns mein format karta hai.
+Formats text into neat table columns.
 
 ```bash
 column -t file.txt
@@ -601,21 +601,21 @@ mount | column -t
 ```
 
 ### `rev`
-Har line ko ulta karta hai. CTF mein kaam ka.
+Reverses each line. Handy for CTFs.
 
 ```bash
 echo hello | rev
 ```
 
 ### `look`
-Sorted file/dictionary mein prefix se word dhoondta hai.
+Finds words that start with a prefix in a sorted file or dictionary.
 
 ```bash
 look pass
 ```
 
 ### `expr`
-Chhote math ya string operations.
+Does small math or string operations.
 
 ```bash
 expr 5 + 3
@@ -623,14 +623,14 @@ expr length hello
 ```
 
 ### `spell`
-Basic spell check.
+Basic spell checker.
 
 ```bash
 spell file.txt
 ```
 
 ### `aspell`
-Behtar spell checker, interactive.
+A better, interactive spell checker.
 
 ```bash
 aspell check file.txt
@@ -644,28 +644,28 @@ ispell file.txt
 ```
 
 ### `indent`
-C code ko format karta hai.
+Formats C source code.
 
 ```bash
 indent -kr main.c
 ```
 
 ### `dos2unix`
-Windows line endings (CRLF) ko Linux (LF) mein badalta hai.
+Converts Windows line endings (CRLF) to Linux (LF).
 
 ```bash
 dos2unix file.txt
 ```
 
 ### `unix2dos`
-Linux line endings ko Windows format mein badalta hai.
+Converts Linux line endings to Windows format.
 
 ```bash
 unix2dos file.txt
 ```
 
 ### `vi`
-Terminal text editor. i insert, Esc, :wq save+exit, :q! bina save exit.
+Terminal text editor. i to insert, Esc then :wq to save and quit, :q! to quit without saving.
 
 ```bash
 vi file.txt
@@ -673,21 +673,21 @@ vim file.txt
 ```
 
 ### `ed`
-Purana line editor.
+The classic line editor.
 
 ```bash
 ed file.txt
 ```
 
 ### `ex`
-vi ka line-mode. Scripts mein edit ke liye.
+Line mode of vi, handy for scripted edits.
 
 ```bash
 ex -s file.txt
 ```
 
 ### `emacs`
-Powerful editor. Ctrl-x Ctrl-s save, Ctrl-x Ctrl-c exit.
+A powerful extensible editor. Ctrl-x Ctrl-s saves, Ctrl-x Ctrl-c exits.
 
 ```bash
 emacs file.txt
@@ -695,7 +695,7 @@ emacs -nw file.txt
 ```
 
 ### `nano`
-Beginner friendly editor. Ctrl-O save, Ctrl-X exit. (pico/jed/joe isi tarah ke editors hain).
+Beginner-friendly editor. Ctrl-O saves, Ctrl-X exits. (pico, jed and joe are similar editors.)
 
 ```bash
 nano file.txt
@@ -706,7 +706,7 @@ nano file.txt
 ## System Monitoring & Management
 
 ### `top`
-Live process list: CPU/RAM kaun kha raha hai. q se exit.
+Live process list showing what is using CPU and RAM. Press q to quit.
 
 ```bash
 top
@@ -715,14 +715,14 @@ top -p 1234
 ```
 
 ### `htop`
-top ka colourful, interactive version.
+A colourful, interactive version of top.
 
 ```bash
 htop
 ```
 
 ### `ps`
-Running processes ki snapshot list.
+Prints a snapshot of running processes.
 
 ```bash
 ps aux
@@ -731,7 +731,7 @@ ps -ef
 ```
 
 ### `free`
-RAM aur swap ki usage.
+Shows RAM and swap usage.
 
 ```bash
 free
@@ -740,7 +740,7 @@ free -m
 ```
 
 ### `uname`
-System/kernel ki info.
+Shows system and kernel information.
 
 ```bash
 uname
@@ -749,14 +749,14 @@ uname -r
 ```
 
 ### `uptime`
-System kitni der se chal raha hai + load average.
+Shows how long the system has been running, plus load average.
 
 ```bash
 uptime
 ```
 
 ### `lsof`
-Open files aur network connections kaun use kar raha hai.
+Lists open files and network connections, and which process owns them.
 
 ```bash
 lsof -i :8080
@@ -765,7 +765,7 @@ lsof /var/log/app.log
 ```
 
 ### `vmstat`
-Memory, CPU, I/O ki statistics.
+Reports memory, CPU and I/O statistics.
 
 ```bash
 vmstat
@@ -774,7 +774,7 @@ vmstat -s
 ```
 
 ### `iostat`
-CPU aur disk I/O stats.
+Reports CPU and disk I/O statistics.
 
 ```bash
 iostat
@@ -783,35 +783,35 @@ iostat -d 2
 ```
 
 ### `mpstat`
-Har CPU core ki usage.
+Shows usage for each CPU core.
 
 ```bash
 mpstat -P ALL 1
 ```
 
 ### `sar`
-System activity ka report/history.
+Collects and reports system activity history.
 
 ```bash
 sar -u 1 3
 ```
 
 ### `dstat`
-Ek jagah CPU, disk, net, memory stats.
+CPU, disk, network and memory stats in one view.
 
 ```bash
 dstat -cdngy
 ```
 
 ### `iotop`
-Kaun si process disk I/O kha rahi hai.
+Shows which processes are using the most disk I/O.
 
 ```bash
 sudo iotop
 ```
 
 ### `dmesg`
-Kernel ke messages (hardware, driver errors).
+Prints kernel messages (hardware and driver events, errors).
 
 ```bash
 dmesg
@@ -820,7 +820,7 @@ dmesg | grep error
 ```
 
 ### `journalctl`
-systemd ke logs dekhta hai.
+Reads systemd logs.
 
 ```bash
 journalctl -xe
@@ -829,84 +829,84 @@ journalctl -f
 ```
 
 ### `lshw`
-Hardware ki poori detail.
+Detailed hardware information.
 
 ```bash
 sudo lshw -short
 ```
 
 ### `lsusb`
-Connected USB devices ki list.
+Lists connected USB devices.
 
 ```bash
 lsusb
 ```
 
 ### `lsblk`
-Block devices (disks/partitions) ka tree.
+Lists block devices (disks and partitions) as a tree.
 
 ```bash
 lsblk
 ```
 
 ### `lspci`
-PCI devices ki list (GPU, network card).
+Lists PCI devices (GPU, network card, etc.).
 
 ```bash
 lspci
 ```
 
 ### `dmidecode`
-BIOS/motherboard/RAM ki hardware info.
+Reads BIOS, motherboard and RAM hardware information.
 
 ```bash
 sudo dmidecode -t memory
 ```
 
 ### `arch`
-CPU architecture batata hai (x86_64 waghera).
+Prints the CPU architecture (x86_64 etc.).
 
 ```bash
 arch
 ```
 
 ### `pidof`
-Process ka naam dekar uska PID nikalta hai.
+Finds the PID of a process by name.
 
 ```bash
 pidof nginx
 ```
 
 ### `pstree`
-Processes ko parent-child tree mein dikhata hai.
+Shows processes as a parent-child tree.
 
 ```bash
 pstree -p
 ```
 
 ### `pmap`
-Kisi process ka memory map.
+Shows the memory map of a process.
 
 ```bash
 pmap 1234
 ```
 
 ### `tload`
-Terminal mein load average ka graph.
+Draws a load average graph in the terminal.
 
 ```bash
 tload
 ```
 
 ### `procinfo`
-System info /proc se.
+Shows system information read from /proc.
 
 ```bash
 procinfo
 ```
 
 ### `watch`
-Command ko baar baar chala kar output refresh karta hai.
+Runs a command repeatedly and refreshes its output.
 
 ```bash
 watch -n 1 df -h
@@ -915,7 +915,7 @@ watch -d free -h
 ```
 
 ### `time`
-Command ko chalne mein kitna waqt laga.
+Measures how long a command takes to run.
 
 ```bash
 time ls -R /
@@ -923,7 +923,7 @@ time python script.py
 ```
 
 ### `date`
-Date/time dikhata ya format karta hai.
+Shows or formats the date and time.
 
 ```bash
 date
@@ -932,7 +932,7 @@ date -d 'tomorrow'
 ```
 
 ### `cal`
-Terminal mein calendar.
+Shows a calendar in the terminal.
 
 ```bash
 cal
@@ -941,28 +941,28 @@ cal -3
 ```
 
 ### `logrotate`
-Purani log files ko rotate/compress karta hai.
+Rotates and compresses old log files.
 
 ```bash
 sudo logrotate -f /etc/logrotate.conf
 ```
 
 ### `swatch`
-Log files monitor karke alert deta hai.
+Watches log files and sends alerts on matching events.
 
 ```bash
 swatch --config-file=swatch.conf --tail-file=/var/log/syslog
 ```
 
 ### `w`
-Kaun login hai aur kya chala raha hai.
+Shows who is logged in and what they are doing.
 
 ```bash
 w
 ```
 
 ### `shutdown`
-⚠ System band ya schedule karta hai.
+⚠ Shuts the system down now or at a scheduled time.
 
 ```bash
 sudo shutdown now
@@ -971,35 +971,35 @@ sudo shutdown -c  # cancel
 ```
 
 ### `halt`
-⚠ System ko halt karta hai.
+⚠ Halts the system.
 
 ```bash
 sudo halt
 ```
 
 ### `poweroff`
-⚠ System power off.
+⚠ Powers the system off.
 
 ```bash
 sudo poweroff
 ```
 
 ### `reboot`
-⚠ System restart.
+⚠ Restarts the system.
 
 ```bash
 sudo reboot
 ```
 
 ### `suspend`
-System ko sleep mode mein daalta hai.
+Puts the system to sleep.
 
 ```bash
 systemctl suspend
 ```
 
 ### `exit`
-Shell se bahar nikalta hai. Scripts mein exit code (exit 0 success, exit 1 error).
+Exits the shell. In scripts it sets an exit code (0 = success, non-zero = error).
 
 ```bash
 exit
@@ -1007,42 +1007,42 @@ exit 1
 ```
 
 ### `logout`
-Login shell se logout.
+Logs out of a login shell.
 
 ```bash
 logout
 ```
 
 ### `login`
-Naya login session shuru karta hai.
+Starts a new login session.
 
 ```bash
 login
 ```
 
 ### `logname`
-Original login username batata hai.
+Prints the original login name.
 
 ```bash
 logname
 ```
 
 ### `vlock`
-Terminal lock karta hai.
+Locks the terminal.
 
 ```bash
 vlock
 ```
 
 ### `rlogin`
-Purana, insecure remote login. Ab ssh use karo.
+Old, insecure remote login. Use ssh instead.
 
 ```bash
 rlogin host
 ```
 
 ### `rsh`
-Purana, insecure remote shell. Ab ssh use karo.
+Old, insecure remote shell. Use ssh instead.
 
 ```bash
 rsh host ls
@@ -1053,14 +1053,14 @@ rsh host ls
 ## Users & Permissions
 
 ### `whoami`
-Abhi aap kaun se user ho.
+Prints the user you are currently logged in as.
 
 ```bash
 whoami
 ```
 
 ### `id`
-User ID, group ID aur groups batata hai.
+Shows user ID, group ID and group memberships.
 
 ```bash
 id
@@ -1069,7 +1069,7 @@ id -u
 ```
 
 ### `who`
-Abhi kaun kaun logged in hai.
+Shows who is currently logged in.
 
 ```bash
 who
@@ -1078,14 +1078,14 @@ who -b
 ```
 
 ### `users`
-Logged in users ke naam.
+Prints the names of logged-in users.
 
 ```bash
 users
 ```
 
 ### `groups`
-User kin groups mein hai.
+Shows which groups a user belongs to.
 
 ```bash
 groups
@@ -1093,28 +1093,28 @@ groups username
 ```
 
 ### `last`
-Pichle logins ki history.
+Shows the history of past logins.
 
 ```bash
 last
 ```
 
 ### `lastb`
-⚠ Failed login attempts (brute-force detect karne ke liye).
+⚠ Shows failed login attempts (useful for spotting brute force).
 
 ```bash
 sudo lastb
 ```
 
 ### `finger`
-User ki info.
+Shows information about a user.
 
 ```bash
 finger username
 ```
 
 ### `useradd`
-Naya user banata hai (low-level).
+Creates a new user (low-level tool).
 
 ```bash
 sudo useradd -m newuser
@@ -1123,7 +1123,7 @@ sudo useradd -m -G sudo user
 ```
 
 ### `adduser`
-Friendly interactive user creation (Debian/Kali).
+Friendly, interactive user creation (Debian/Ubuntu/Kali).
 
 ```bash
 sudo adduser newuser
@@ -1132,7 +1132,7 @@ sudo adduser --gecos '' user
 ```
 
 ### `userdel`
-User delete karta hai. -r se home bhi delete.
+Deletes a user. -r also removes the home directory.
 
 ```bash
 sudo userdel olduser
@@ -1140,37 +1140,37 @@ sudo userdel -r olduser
 ```
 
 ### `usermod`
-User ki settings badalta hai. -aG se group add karo.
+Modifies a user account. -aG adds the user to a group.
 
 ```bash
 sudo usermod -aG sudo username
 sudo usermod -s /bin/bash username
-sudo usermod -L username  # account lock
+sudo usermod -L username  # lock account
 ```
 
 ### `groupadd`
-Naya group banata hai.
+Creates a new group.
 
 ```bash
 sudo groupadd developers
 ```
 
 ### `groupdel`
-Group delete karta hai.
+Deletes a group.
 
 ```bash
 sudo groupdel developers
 ```
 
 ### `groupmod`
-Group ka naam/GID badalta hai.
+Changes a group's name or GID.
 
 ```bash
 sudo groupmod -n newname oldname
 ```
 
 ### `gpasswd`
-Group membership manage karta hai.
+Manages group membership.
 
 ```bash
 sudo gpasswd -a user group
@@ -1178,14 +1178,14 @@ sudo gpasswd -d user group
 ```
 
 ### `newgrp`
-Naye group mein switch karta hai.
+Switches your current group.
 
 ```bash
 newgrp developers
 ```
 
 ### `passwd`
-Password badalta hai.
+Changes a password.
 
 ```bash
 passwd
@@ -1194,7 +1194,7 @@ passwd -S username
 ```
 
 ### `chage`
-Password expiry policies.
+Manages password expiry policies.
 
 ```bash
 sudo chage -l username
@@ -1202,28 +1202,28 @@ sudo chage -M 90 username
 ```
 
 ### `chpasswd`
-Batch mein passwords set karta hai.
+Sets many passwords in batch mode.
 
 ```bash
 echo 'user:pass' | sudo chpasswd
 ```
 
 ### `chfn`
-User ka full name/office info badalta hai.
+Changes a user's full name and contact info.
 
 ```bash
 chfn
 ```
 
 ### `chsh`
-Default shell badalta hai.
+Changes the default login shell.
 
 ```bash
 chsh -s /bin/zsh
 ```
 
 ### `chown`
-File ka owner badalta hai.
+Changes the owner of a file.
 
 ```bash
 sudo chown user:group file.txt
@@ -1232,7 +1232,7 @@ sudo chown user file.txt
 ```
 
 ### `chgrp`
-File ka group badalta hai.
+Changes the group of a file.
 
 ```bash
 sudo chgrp developers file.txt
@@ -1240,17 +1240,17 @@ sudo chgrp -R developers directory/
 ```
 
 ### `chmod`
-Permissions badalta hai. r=4 w=2 x=1. 755 = rwxr-xr-x.
+Changes permissions. r=4 w=2 x=1, so 755 = rwxr-xr-x.
 
 ```bash
 chmod 755 script.sh
 chmod +x script.sh
 chmod -R 644 directory/
-chmod u+s file  # SUID
+chmod u+s file  # set SUID
 ```
 
 ### `umask`
-Nayi files ke default permissions ka mask.
+Sets the default permission mask for new files.
 
 ```bash
 umask
@@ -1259,17 +1259,17 @@ umask -S
 ```
 
 ### `sudo`
-Kisi aur user (usually root) ke taur par command chalata hai.
+Runs a command as another user (usually root).
 
 ```bash
 sudo apt update
 sudo -u user command
 sudo -i
-sudo -l  # kya allowed hai
+sudo -l  # list what you may run
 ```
 
 ### `su`
-User switch karta hai. su - se uska poora environment milta hai.
+Switches user. su - loads that user's full environment.
 
 ```bash
 su - username
@@ -1278,42 +1278,42 @@ su -c 'command' root
 ```
 
 ### `grpck`
-Group file ki integrity check.
+Checks the integrity of the group files.
 
 ```bash
 sudo grpck
 ```
 
 ### `pwconv`
-Passwords ko /etc/shadow mein convert karta hai.
+Converts passwords to use /etc/shadow.
 
 ```bash
 sudo pwconv
 ```
 
 ### `pwunconv`
-Shadow passwords ko wapas passwd mein le aata hai.
+Moves shadow passwords back into /etc/passwd.
 
 ```bash
 sudo pwunconv
 ```
 
 ### `grpconv`
-Group shadow file banata hai.
+Creates the group shadow file.
 
 ```bash
 sudo grpconv
 ```
 
 ### `grpunconv`
-Group shadow wapas merge karta hai.
+Merges the group shadow file back.
 
 ```bash
 sudo grpunconv
 ```
 
 ### `newaliases`
-Mail aliases ka database rebuild karta hai.
+Rebuilds the mail aliases database.
 
 ```bash
 sudo newaliases
@@ -1324,7 +1324,7 @@ sudo newaliases
 ## Networking
 
 ### `ping`
-Check karta hai ke host reachable hai ya nahi.
+Checks whether a host is reachable.
 
 ```bash
 ping google.com
@@ -1333,7 +1333,7 @@ ping -i 2 google.com
 ```
 
 ### `ip`
-Modern network tool: IP, routes, interfaces.
+Modern tool for IP addresses, routes and interfaces.
 
 ```bash
 ip addr show
@@ -1342,7 +1342,7 @@ sudo ip link set eth0 up
 ```
 
 ### `ifconfig`
-Network interfaces ki config (purana, ip use karo).
+Configures network interfaces (old, prefer ip).
 
 ```bash
 ifconfig
@@ -1351,28 +1351,28 @@ sudo ifconfig eth0 up
 ```
 
 ### `ifup`
-Interface on karta hai.
+Brings a network interface up.
 
 ```bash
 sudo ifup eth0
 ```
 
 ### `ifdown`
-Interface off karta hai.
+Brings a network interface down.
 
 ```bash
 sudo ifdown eth0
 ```
 
 ### `iwconfig`
-Wireless interface ki config.
+Configures wireless interfaces.
 
 ```bash
 iwconfig
 ```
 
 ### `nmcli`
-NetworkManager ka command-line tool.
+Command-line tool for NetworkManager.
 
 ```bash
 nmcli device status
@@ -1380,14 +1380,14 @@ nmcli dev wifi list
 ```
 
 ### `ethtool`
-Network card ki settings/speed.
+Shows or changes network card settings and speed.
 
 ```bash
 sudo ethtool eth0
 ```
 
 ### `hostname`
-System ka hostname dikhata/set karta hai.
+Shows or sets the system hostname.
 
 ```bash
 hostname
@@ -1396,7 +1396,7 @@ hostname -f
 ```
 
 ### `hostnamectl`
-Hostname ko permanently manage karta hai.
+Manages the hostname permanently.
 
 ```bash
 hostnamectl
@@ -1404,7 +1404,7 @@ sudo hostnamectl set-hostname kali
 ```
 
 ### `netstat`
-Network connections aur ports (purana, ss use karo).
+Shows network connections and ports (old, prefer ss).
 
 ```bash
 netstat -tulpn
@@ -1413,7 +1413,7 @@ netstat -rn
 ```
 
 ### `ss`
-netstat ka modern tez replacement.
+Modern, faster replacement for netstat.
 
 ```bash
 ss -tulpn
@@ -1422,7 +1422,7 @@ ss -tn state established
 ```
 
 ### `route`
-Routing table dekhta/badalta hai.
+Shows or changes the routing table.
 
 ```bash
 route -n
@@ -1431,7 +1431,7 @@ route del default
 ```
 
 ### `arp`
-ARP table (IP se MAC mapping).
+Shows the ARP table (IP to MAC mapping).
 
 ```bash
 arp -a
@@ -1440,14 +1440,14 @@ arp -s 192.168.1.1 aa:bb:cc:dd:ee:ff
 ```
 
 ### `arpwatch`
-ARP activity monitor karta hai (network change detect).
+Monitors ARP activity to detect network changes.
 
 ```bash
 sudo arpwatch -i eth0
 ```
 
 ### `traceroute`
-Packet ka raasta (hops) dikhata hai.
+Shows the path (hops) packets take to a destination.
 
 ```bash
 traceroute google.com
@@ -1456,14 +1456,14 @@ traceroute -m 20 google.com
 ```
 
 ### `tracepath`
-traceroute jaisa, root ke bina.
+Like traceroute, but works without root.
 
 ```bash
 tracepath google.com
 ```
 
 ### `nslookup`
-DNS lookup (simple).
+Simple DNS lookup.
 
 ```bash
 nslookup google.com
@@ -1472,7 +1472,7 @@ nslookup google.com 8.8.8.8
 ```
 
 ### `dig`
-DNS lookup (detailed, pro tool).
+Detailed DNS lookup, the professional tool.
 
 ```bash
 dig example.com
@@ -1489,24 +1489,24 @@ host example.com
 ```
 
 ### `whois`
-Domain ki registration info.
+Shows domain registration information.
 
 ```bash
 whois example.com
 ```
 
 ### `nmap`
-Port scanner / network discovery. ⚠ Sirf authorized targets par chalao.
+Port scanner and network discovery tool. ⚠ Only scan targets you are authorized to test.
 
 ```bash
 nmap localhost
-nmap -sn 192.168.1.0/24  # live hosts
+nmap -sn 192.168.1.0/24  # find live hosts
 nmap -p 80,443 example.com
-nmap -sV -sC target  # version + default scripts
+nmap -sV -sC target  # versions + default scripts
 ```
 
 ### `nc`
-Netcat: TCP/UDP connections, listener, file transfer. (netcat bhi isi ka naam hai).
+Netcat: TCP/UDP connections, listeners and file transfer. (netcat is the same tool.)
 
 ```bash
 nc -l -p 8080  # listener
@@ -1515,7 +1515,7 @@ nc -zv example.com 80  # port check
 ```
 
 ### `telnet`
-Raw TCP connection kholta hai (service testing).
+Opens a raw TCP connection (useful for testing services).
 
 ```bash
 telnet mail.example.com 25
@@ -1523,7 +1523,7 @@ telnet localhost 80
 ```
 
 ### `tcpdump`
-Network packets capture karta hai.
+Captures network packets.
 
 ```bash
 sudo tcpdump -i eth0
@@ -1540,14 +1540,14 @@ sudo iftop
 ```
 
 ### `vnstat`
-Network traffic ke monthly/daily stats.
+Daily and monthly network traffic statistics.
 
 ```bash
 vnstat -d
 ```
 
 ### `ssh`
-Remote machine par secure login.
+Secure login to a remote machine.
 
 ```bash
 ssh user@server.com
@@ -1557,7 +1557,7 @@ ssh -L 8080:localhost:80 user@server  # port forward
 ```
 
 ### `scp`
-SSH ke zariye files copy karta hai.
+Copies files over SSH.
 
 ```bash
 scp file.txt user@server:/tmp/
@@ -1566,28 +1566,28 @@ scp -P 2222 file.txt user@server:/tmp/
 ```
 
 ### `ftp`
-FTP server se connect (insecure).
+Connects to an FTP server (insecure).
 
 ```bash
 ftp server.com
 ```
 
 ### `ncftp`
-Behtar FTP client.
+A better FTP client.
 
 ```bash
 ncftp server.com
 ```
 
 ### `tftp`
-Simple/trivial file transfer (UDP).
+Trivial file transfer over UDP.
 
 ```bash
 tftp 192.168.1.1
 ```
 
 ### `wget`
-Internet se file download.
+Downloads files from the internet.
 
 ```bash
 wget https://example.com/file.zip
@@ -1596,33 +1596,33 @@ wget -r -np https://example.com/
 ```
 
 ### `curl`
-URLs se data lena/bhejna. APIs aur web testing ke liye best.
+Sends and receives data via URLs. Best for APIs and web testing.
 
 ```bash
 curl https://example.com
 curl -O https://example.com/file.zip
 curl -X POST https://api.example.com/data
-curl -I https://example.com  # sirf headers
+curl -I https://example.com  # headers only
 ```
 
 ### `iptables`
-⚠ Linux firewall rules. Galat rule se aap khud lock ho sakte ho.
+⚠ Linux firewall rules. A wrong rule can lock you out.
 
 ```bash
 sudo iptables -L -n -v
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-sudo iptables -F  # ⚠ sab rules saaf
+sudo iptables -F  # ⚠ flushes all rules
 ```
 
 ### `iptables-save`
-Firewall rules ko backup/dump karta hai.
+Dumps firewall rules for backup.
 
 ```bash
 sudo iptables-save > rules.v4
 ```
 
 ### `smbclient`
-Windows/Samba shares se connect.
+Connects to Windows/Samba shares.
 
 ```bash
 smbclient -L //server -N
@@ -1630,28 +1630,28 @@ smbclient //server/share -U user
 ```
 
 ### `smbstatus`
-Active Samba connections.
+Shows active Samba connections.
 
 ```bash
 sudo smbstatus
 ```
 
 ### `smbd`
-Samba server daemon.
+The Samba server daemon.
 
 ```bash
 sudo systemctl status smbd
 ```
 
 ### `testparm`
-Samba config ki syntax check.
+Checks the syntax of the Samba config.
 
 ```bash
 testparm
 ```
 
 ### `apachectl`
-Apache web server control.
+Controls the Apache web server.
 
 ```bash
 sudo apachectl start
@@ -1659,84 +1659,84 @@ sudo apachectl configtest
 ```
 
 ### `httpd`
-Apache server binary.
+The Apache server binary.
 
 ```bash
 sudo httpd -t
 ```
 
 ### `mailq`
-Mail queue dekhta hai.
+Shows the mail queue.
 
 ```bash
 mailq
 ```
 
 ### `wall`
-Sab logged-in users ko message bhejta hai.
+Sends a message to all logged-in users.
 
 ```bash
-wall 'Server restart hoga'
+wall 'Server restarting soon'
 ```
 
 ### `write`
-Kisi ek user ko message bhejta hai.
+Sends a message to a single user.
 
 ```bash
 write username
 ```
 
 ### `mesg`
-Messages receive karna allow/deny.
+Allows or denies incoming messages.
 
 ```bash
 mesg n
 ```
 
 ### `talk`
-Users ke beech real-time terminal chat.
+Real-time terminal chat between users.
 
 ```bash
 talk user
 ```
 
 ### `minicom`
-Serial port terminal.
+Serial port terminal program.
 
 ```bash
 sudo minicom -s
 ```
 
 ### `cu`
-Remote system/serial se connect.
+Connects to a remote system or serial line.
 
 ```bash
 cu -l /dev/ttyUSB0
 ```
 
 ### `tty`
-Current terminal device ka naam.
+Prints the name of the current terminal device.
 
 ```bash
 tty
 ```
 
 ### `lpr`
-File print karta hai.
+Prints a file.
 
 ```bash
 lpr file.txt
 ```
 
 ### `lpq`
-Print queue dekhta hai.
+Shows the print queue.
 
 ```bash
 lpq
 ```
 
 ### `lprm`
-Print job cancel.
+Cancels a print job.
 
 ```bash
 lprm 12
@@ -1747,7 +1747,7 @@ lprm 12
 ## Disk & File System
 
 ### `mount`
-Filesystem/partition ko folder par attach karta hai.
+Attaches a filesystem or partition to a directory.
 
 ```bash
 sudo mount /dev/sdb1 /mnt
@@ -1756,7 +1756,7 @@ mount | grep /dev
 ```
 
 ### `umount`
-Mounted filesystem ko safely detach karta hai.
+Safely detaches a mounted filesystem.
 
 ```bash
 sudo umount /mnt
@@ -1765,7 +1765,7 @@ sudo umount -l /mnt
 ```
 
 ### `fdisk`
-⚠ Partition table manage karta hai.
+⚠ Manages the partition table.
 
 ```bash
 sudo fdisk -l
@@ -1774,7 +1774,7 @@ sudo fdisk -l /dev/sda
 ```
 
 ### `cfdisk`
-fdisk ka menu-based friendly version.
+A friendly menu-based version of fdisk.
 
 ```bash
 sudo cfdisk /dev/sdb
@@ -1788,7 +1788,7 @@ sudo sfdisk -d /dev/sda > table.txt
 ```
 
 ### `parted`
-⚠ Modern partitioning tool (GPT support).
+⚠ Modern partitioning tool (supports GPT).
 
 ```bash
 sudo parted /dev/sda print
@@ -1796,7 +1796,7 @@ sudo parted -l
 ```
 
 ### `mkfs`
-⚠ Partition ko format karke filesystem banata hai (data udh jata hai!).
+⚠ Formats a partition with a filesystem. All data on it is lost!
 
 ```bash
 sudo mkfs.ext4 /dev/sdb1
@@ -1805,51 +1805,51 @@ sudo mkfs.vfat /dev/sdb1
 ```
 
 ### `mke2fs`
-ext2/3/4 filesystem banata hai.
+Creates an ext2/3/4 filesystem.
 
 ```bash
 sudo mke2fs -t ext4 /dev/sdb1
 ```
 
 ### `fsck`
-Filesystem check aur repair. Unmounted partition par chalao.
+Checks and repairs a filesystem. Run it on unmounted partitions.
 
 ```bash
 sudo fsck /dev/sda1
 sudo fsck -y /dev/sda1
-sudo fsck -n /dev/sda1  # sirf check
+sudo fsck -n /dev/sda1  # check only
 ```
 
 ### `e2fsck`
-ext filesystem ka checker.
+Checker for ext filesystems.
 
 ```bash
 sudo e2fsck -f /dev/sdb1
 ```
 
 ### `tune2fs`
-ext filesystem ki settings tune karta hai.
+Tunes ext filesystem settings.
 
 ```bash
 sudo tune2fs -l /dev/sda1
 ```
 
 ### `dumpe2fs`
-ext filesystem ki deep info.
+Shows detailed ext filesystem information.
 
 ```bash
 sudo dumpe2fs -h /dev/sda1
 ```
 
 ### `hdparm`
-Disk ki settings/speed test.
+Disk settings and speed tests.
 
 ```bash
 sudo hdparm -Tt /dev/sda
 ```
 
 ### `blkid`
-Partitions ke UUID aur type.
+Shows UUIDs and filesystem types of partitions.
 
 ```bash
 blkid
@@ -1858,16 +1858,16 @@ sudo blkid -o list
 ```
 
 ### `dd`
-⚠ Low-level copy/convert. Disk image banane, USB flash karne mein. Galat of= se disk udh sakti hai!
+⚠ Low-level copy and convert. Used for disk images and flashing USBs. A wrong of= can destroy a disk!
 
 ```bash
 dd if=/dev/sda of=backup.img
 dd if=/dev/zero of=file.bin bs=1M count=100
-dd if=file.iso of=/dev/sdb  # ⚠ target dobara check karo
+dd if=file.iso of=/dev/sdb  # ⚠ re-check the target device
 ```
 
 ### `mkswap`
-Swap area banata hai.
+Sets up a swap area.
 
 ```bash
 sudo mkswap /dev/sdb2
@@ -1875,7 +1875,7 @@ sudo mkswap /swapfile
 ```
 
 ### `swapon`
-Swap on karta hai.
+Enables swap.
 
 ```bash
 sudo swapon /dev/sdb2
@@ -1884,49 +1884,49 @@ swapon --show
 ```
 
 ### `swapoff`
-Swap off karta hai.
+Disables swap.
 
 ```bash
 sudo swapoff -a
 ```
 
 ### `losetup`
-File ko loop device bana kar mount karne deta hai.
+Attaches a file as a loop device so it can be mounted.
 
 ```bash
 sudo losetup -fP disk.img
 ```
 
 ### `mkisofs`
-ISO image banata hai.
+Creates an ISO image.
 
 ```bash
 mkisofs -o out.iso folder/
 ```
 
 ### `eject`
-CD/removable media eject.
+Ejects a CD or removable media.
 
 ```bash
 eject /dev/cdrom
 ```
 
 ### `mdadm`
-Software RAID manage karta hai.
+Manages software RAID.
 
 ```bash
 sudo mdadm --detail /dev/md0
 ```
 
 ### `sync`
-Memory buffers ko disk par flush karta hai.
+Flushes memory buffers to disk.
 
 ```bash
 sync
 ```
 
 ### `badblocks`
-Disk ke bad sectors scan.
+Scans a disk for bad sectors.
 
 ```bash
 sudo badblocks -v /dev/sdb
@@ -1937,7 +1937,7 @@ sudo badblocks -v /dev/sdb
 ## Compression & Archiving
 
 ### `tar`
-Files ko ek archive mein jorta hai (compress optionally). c create, x extract, t list, z gzip, f file.
+Bundles files into one archive, optionally compressed. c create, x extract, t list, z gzip, f file.
 
 ```bash
 tar -czf archive.tar.gz directory/
@@ -1947,7 +1947,7 @@ tar -xzf a.tar.gz -C /tmp
 ```
 
 ### `gzip`
-File ko compress karta hai (.gz).
+Compresses a file (.gz).
 
 ```bash
 gzip file.txt
@@ -1956,7 +1956,7 @@ gzip -d file.txt.gz
 ```
 
 ### `gunzip`
-.gz ko decompress karta hai.
+Decompresses .gz files.
 
 ```bash
 gunzip file.txt.gz
@@ -1964,16 +1964,16 @@ gunzip -c file.txt.gz
 ```
 
 ### `zip`
-.zip archive banata hai.
+Creates .zip archives.
 
 ```bash
 zip archive.zip file.txt
 zip -r archive.zip directory/
-zip -e archive.zip file.txt  # password
+zip -e archive.zip file.txt  # password protect
 ```
 
 ### `unzip`
-.zip extract karta hai.
+Extracts .zip archives.
 
 ```bash
 unzip archive.zip
@@ -1983,7 +1983,7 @@ unzip -P pass archive.zip
 ```
 
 ### `bzip2`
-bzip2 compression (.bz2).
+Compresses with bzip2 (.bz2).
 
 ```bash
 bzip2 file.txt
@@ -1991,7 +1991,7 @@ bzip2 -d file.txt.bz2
 ```
 
 ### `bunzip2`
-.bz2 decompress.
+Decompresses .bz2 files.
 
 ```bash
 bunzip2 file.txt.bz2
@@ -1999,28 +1999,28 @@ bunzip2 -k file.txt.bz2
 ```
 
 ### `bzip2recover`
-Corrupt bzip2 file ke bachay hue blocks nikalta hai.
+Recovers blocks from a damaged bzip2 file.
 
 ```bash
 bzip2recover broken.bz2
 ```
 
 ### `compress`
-Purana .Z compression.
+Old .Z compression.
 
 ```bash
 compress file.txt
 ```
 
 ### `uncompress`
-.Z decompress.
+Decompresses .Z files.
 
 ```bash
 uncompress file.txt.Z
 ```
 
 ### `cpio`
-Archive tool (tar jaisa).
+Archive tool, similar to tar.
 
 ```bash
 find . -name '*.txt' | cpio -o > archive.cpio
@@ -2029,98 +2029,98 @@ cpio -tv < archive.cpio
 ```
 
 ### `ar`
-Static libraries (.a) ke archives.
+Creates and manages static library (.a) archives.
 
 ```bash
 ar t libx.a
 ```
 
 ### `rar`
-RAR archive banata hai.
+Creates RAR archives.
 
 ```bash
 rar a archive.rar folder/
 ```
 
 ### `unrar`
-RAR extract karta hai.
+Extracts RAR archives.
 
 ```bash
 unrar x archive.rar
 ```
 
 ### `zcat`
-Compressed .gz file bina extract kiye print.
+Prints a .gz file without extracting it.
 
 ```bash
 zcat file.gz
 ```
 
 ### `zless`
-Compressed file ko less mein dekho.
+Views a compressed file with less.
 
 ```bash
 zless file.gz
 ```
 
 ### `zdiff`
-Compressed files compare.
+Compares compressed files.
 
 ```bash
 zdiff a.gz b.gz
 ```
 
 ### `zgrep`
-Compressed files ke andar search.
+Searches inside compressed files.
 
 ```bash
 zgrep 'error' log.gz
 ```
 
 ### `zipinfo`
-Zip ke andar ki files ki detail.
+Shows details of the files inside a zip.
 
 ```bash
 zipinfo archive.zip
 ```
 
 ### `bzcat`
-.bz2 ko print karta hai.
+Prints a .bz2 file without extracting it.
 
 ```bash
 bzcat file.bz2
 ```
 
 ### `bzgrep`
-.bz2 ke andar search.
+Searches inside .bz2 files.
 
 ```bash
 bzgrep pattern file.bz2
 ```
 
 ### `bzless`
-.bz2 ko less mein dekho.
+Views a .bz2 file with less.
 
 ```bash
 bzless file.bz2
 ```
 
 ### `bzdiff`
-.bz2 files compare.
+Compares .bz2 files.
 
 ```bash
 bzdiff a.bz2 b.bz2
 ```
 
 ### `bzmore`
-.bz2 ko more mein dekho.
+Views a .bz2 file with more.
 
 ```bash
 bzmore file.bz2
 ```
 
 ### `bzcmp`
-.bz2 byte compare.
+Byte-compares .bz2 files.
 
 ```bash
 bzcmp a.bz2 b.bz2
@@ -2131,7 +2131,7 @@ bzcmp a.bz2 b.bz2
 ## Process Management
 
 ### `kill`
-Process ko signal bhejta hai (PID se). -9 force kill.
+Sends a signal to a process by PID. -9 forces it to die.
 
 ```bash
 kill 1234
@@ -2140,7 +2140,7 @@ kill -HUP 1234
 ```
 
 ### `pkill`
-Naam se process kill.
+Kills processes by name.
 
 ```bash
 pkill nginx
@@ -2149,7 +2149,7 @@ pkill -u username
 ```
 
 ### `killall`
-Naam se saari matching processes kill.
+Kills all processes matching a name.
 
 ```bash
 killall firefox
@@ -2158,7 +2158,7 @@ killall -u username
 ```
 
 ### `pgrep`
-Naam se process ke PID dhoondta hai.
+Finds process IDs by name.
 
 ```bash
 pgrep nginx
@@ -2167,7 +2167,7 @@ pgrep -f 'python script'
 ```
 
 ### `nice`
-Nayi process ko priority ke saath chalata hai (-20 high, 19 low).
+Starts a process with a given priority (-20 highest, 19 lowest).
 
 ```bash
 nice -n 10 command
@@ -2175,7 +2175,7 @@ nice -n 19 longtask.sh
 ```
 
 ### `renice`
-Chalti process ki priority badalta hai.
+Changes the priority of a running process.
 
 ```bash
 renice +5 1234
@@ -2183,7 +2183,7 @@ renice -n 10 -p 1234
 ```
 
 ### `jobs`
-Current shell ke background jobs.
+Lists background jobs of the current shell.
 
 ```bash
 jobs
@@ -2192,7 +2192,7 @@ jobs -p
 ```
 
 ### `fg`
-Background job ko foreground mein lata hai.
+Brings a background job to the foreground.
 
 ```bash
 fg
@@ -2200,7 +2200,7 @@ fg %1
 ```
 
 ### `bg`
-Stopped job ko background mein chalata hai (Ctrl+Z ke baad).
+Resumes a stopped job in the background (after Ctrl+Z).
 
 ```bash
 bg
@@ -2208,7 +2208,7 @@ bg %1
 ```
 
 ### `nohup`
-Terminal band hone ke baad bhi process chalti rehti hai.
+Keeps a process running after the terminal closes.
 
 ```bash
 nohup command &
@@ -2216,30 +2216,30 @@ nohup python script.py > output.log 2>&1 &
 ```
 
 ### `disown`
-Job ko shell se alag kar deta hai.
+Detaches a job from the shell.
 
 ```bash
 disown %1
 ```
 
 ### `screen`
-Terminal sessions jo detach/reattach ho sakte hain.
+Terminal sessions you can detach and reattach.
 
 ```bash
 screen -S mysession
-screen -r mysession  # Ctrl+A phir D = detach
+screen -r mysession  # Ctrl+A then D to detach
 ```
 
 ### `tmux`
-Modern terminal multiplexer: panes aur sessions.
+Modern terminal multiplexer with panes and sessions.
 
 ```bash
 tmux new -s mysession
-tmux attach -t mysession  # Ctrl+B phir D = detach
+tmux attach -t mysession  # Ctrl+B then D to detach
 ```
 
 ### `strace`
-Process ke system calls trace karta hai. Reverse engineering mein bohat useful.
+Traces the system calls of a process. Very useful in reverse engineering.
 
 ```bash
 strace ./a.out
@@ -2248,28 +2248,28 @@ strace -e openat ./a.out
 ```
 
 ### `ltrace`
-Library function calls trace karta hai. (strcmp wale CTF crackmes ke liye best).
+Traces library calls. Great for crackmes that use strcmp.
 
 ```bash
 ltrace ./a.out
 ```
 
 ### `skill`
-Signal bhejna / process control (purana).
+Sends signals or controls processes (old tool).
 
 ```bash
 skill -STOP -u user
 ```
 
 ### `psnice`
-Process priority dikhata/badalta hai.
+Shows or changes process priority.
 
 ```bash
 psnice 1234
 ```
 
 ### `at`
-Command ko ek baar kisi waqt par schedule.
+Schedules a command to run once at a given time.
 
 ```bash
 echo 'ls -l' | at 15:00
@@ -2277,42 +2277,42 @@ at -f script.sh 15:00
 ```
 
 ### `atq`
-Scheduled at jobs ki list.
+Lists scheduled at jobs.
 
 ```bash
 atq
 ```
 
 ### `atrm`
-Scheduled at job hatata hai.
+Removes a scheduled at job.
 
 ```bash
 atrm 3
 ```
 
 ### `atd`
-at jobs chalane wala daemon.
+The daemon that runs at jobs.
 
 ```bash
 sudo systemctl status atd
 ```
 
 ### `batch`
-System idle hone par job chalata hai.
+Runs a job when the system load is low.
 
 ```bash
 echo 'script.sh' | batch
 ```
 
 ### `chrt`
-Real-time scheduling policy/priority.
+Sets real-time scheduling policy and priority.
 
 ```bash
 chrt -p 1234
 ```
 
 ### `setsid`
-Nayi session mein process chalata hai (terminal se alag).
+Runs a process in a new session, detached from the terminal.
 
 ```bash
 setsid ./script.sh
@@ -2323,34 +2323,34 @@ setsid ./script.sh
 ## System Configuration
 
 ### `crontab`
-Recurring jobs schedule karta hai. Format: min hour day month weekday.
+Schedules recurring jobs. Format: minute hour day month weekday.
 
 ```bash
 crontab -e
 crontab -l
 crontab -r
-*/5 * * * * /path/script.sh  # har 5 min
+*/5 * * * * /path/script.sh  # every 5 minutes
 ```
 
 ### `cron`
-Cron service jo scheduled jobs chalati hai.
+The service that runs scheduled jobs.
 
 ```bash
 sudo systemctl status cron
 ```
 
 ### `systemctl`
-systemd services control. start/stop/enable/status.
+Controls systemd services: start, stop, enable, status.
 
 ```bash
 sudo systemctl start nginx
 sudo systemctl stop nginx
 sudo systemctl status nginx
-sudo systemctl enable nginx  # boot par auto-start
+sudo systemctl enable nginx  # start at boot
 ```
 
 ### `service`
-Services start/stop (purana style).
+Starts and stops services (old style).
 
 ```bash
 sudo service nginx start
@@ -2359,21 +2359,21 @@ sudo service nginx status
 ```
 
 ### `chkconfig`
-Services ka startup level (RedHat purana).
+Manages service startup levels (older Red Hat).
 
 ```bash
 chkconfig --list
 ```
 
 ### `update-rc.d`
-Debian mein boot services configure.
+Configures boot services on Debian.
 
 ```bash
 sudo update-rc.d ssh defaults
 ```
 
 ### `timedatectl`
-Date/time/timezone/NTP manage.
+Manages date, time, timezone and NTP.
 
 ```bash
 timedatectl
@@ -2381,35 +2381,35 @@ sudo timedatectl set-timezone Asia/Karachi
 ```
 
 ### `hwclock`
-Hardware clock sync/set.
+Reads or sets the hardware clock.
 
 ```bash
 sudo hwclock --systohc
 ```
 
 ### `clock`
-hwclock ka purana naam.
+Old name for hwclock.
 
 ```bash
 sudo clock -r
 ```
 
 ### `rdate`
-Remote server se time sync.
+Syncs the time from a remote server.
 
 ```bash
 sudo rdate -s time.nist.gov
 ```
 
 ### `zdump`
-Timezone info dikhata hai.
+Prints timezone information.
 
 ```bash
 zdump Asia/Karachi
 ```
 
 ### `locale`
-Language/locale settings dikhata hai.
+Shows language and locale settings.
 
 ```bash
 locale
@@ -2417,38 +2417,38 @@ locale -a
 ```
 
 ### `localectl`
-Locale aur keyboard layout manage.
+Manages locale and keyboard layout.
 
 ```bash
 localectl status
 ```
 
 ### `loadkeys`
-Keyboard layout load.
+Loads a keyboard layout.
 
 ```bash
 sudo loadkeys us
 ```
 
 ### `stty`
-Terminal ki settings.
+Changes terminal settings.
 
 ```bash
 stty -a
-stty -echo  # password input chhupana
+stty -echo  # hide typed input
 ```
 
 ### `ulimit`
-Process resource limits (open files, stack).
+Sets process resource limits (open files, stack size).
 
 ```bash
 ulimit -a
 ulimit -n 4096
-ulimit -c unlimited  # core dumps on
+ulimit -c unlimited  # enable core dumps
 ```
 
 ### `alias`
-Command ka shortcut naam banata hai.
+Creates a shortcut name for a command.
 
 ```bash
 alias ll='ls -alF'
@@ -2457,7 +2457,7 @@ alias ..='cd ..'
 ```
 
 ### `unalias`
-Alias hatata hai.
+Removes an alias.
 
 ```bash
 unalias ll
@@ -2465,7 +2465,7 @@ unalias -a
 ```
 
 ### `export`
-Environment variable set karta hai taake child processes use kar saken.
+Sets an environment variable so child processes can see it.
 
 ```bash
 export PATH=$PATH:/usr/local/bin
@@ -2474,7 +2474,7 @@ export -p
 ```
 
 ### `set`
-Shell options/variables. set -x debug trace, set -e error par ruk jao.
+Sets shell options and variables. set -x traces commands, set -e stops on error.
 
 ```bash
 set -x
@@ -2483,7 +2483,7 @@ set -e
 ```
 
 ### `unset`
-Variable ya function hatata hai.
+Removes a variable or function.
 
 ```bash
 unset VAR
@@ -2491,7 +2491,7 @@ unset -f function_name
 ```
 
 ### `env`
-Environment variables dikhata ya custom env mein command chalata hai.
+Prints the environment, or runs a command with a custom one.
 
 ```bash
 env
@@ -2500,7 +2500,7 @@ env VAR=value command
 ```
 
 ### `sysctl`
-Kernel parameters runtime par badalta hai.
+Changes kernel parameters at runtime.
 
 ```bash
 sysctl -a
@@ -2508,14 +2508,14 @@ sudo sysctl -w net.ipv4.ip_forward=1
 ```
 
 ### `lsmod`
-Loaded kernel modules ki list.
+Lists loaded kernel modules.
 
 ```bash
 lsmod
 ```
 
 ### `modprobe`
-Kernel module load/unload (dependencies ke saath).
+Loads or unloads kernel modules, handling dependencies.
 
 ```bash
 sudo modprobe module
@@ -2523,112 +2523,112 @@ sudo modprobe -r module
 ```
 
 ### `insmod`
-Module seedha insert karta hai.
+Inserts a kernel module directly.
 
 ```bash
 sudo insmod module.ko
 ```
 
 ### `rmmod`
-Module remove karta hai.
+Removes a kernel module.
 
 ```bash
 sudo rmmod module
 ```
 
 ### `depmod`
-Module dependencies ka map banata hai.
+Builds the kernel module dependency map.
 
 ```bash
 sudo depmod -a
 ```
 
 ### `modinfo`
-Kernel module ki detail.
+Shows details about a kernel module.
 
 ```bash
 modinfo module
 ```
 
 ### `chroot`
-Process ke liye naya root directory set karta hai (sandbox jaisa).
+Runs a process with a different root directory (sandbox-like).
 
 ```bash
 sudo chroot /newroot /bin/bash
 ```
 
 ### `dircolors`
-ls ke colors customize.
+Customizes the colours used by ls.
 
 ```bash
 dircolors -p
 ```
 
 ### `quota`
-User ka disk quota dekhta hai.
+Shows a user's disk quota.
 
 ```bash
 quota -u user
 ```
 
 ### `edquota`
-User quota edit.
+Edits a user's quota.
 
 ```bash
 sudo edquota user
 ```
 
 ### `quotaon`
-Quota enable.
+Enables disk quotas.
 
 ```bash
 sudo quotaon -v /home
 ```
 
 ### `quotaoff`
-Quota disable.
+Disables disk quotas.
 
 ```bash
 sudo quotaoff -v /home
 ```
 
 ### `quotacheck`
-Quota files scan/update.
+Scans and updates quota files.
 
 ```bash
 sudo quotacheck -cug /home
 ```
 
 ### `repquota`
-Quota ki report.
+Prints a quota report.
 
 ```bash
 sudo repquota -a
 ```
 
 ### `setserial`
-Serial port config.
+Configures serial ports.
 
 ```bash
 setserial -g /dev/ttyS0
 ```
 
 ### `setleds`
-Keyboard LEDs control.
+Controls keyboard LEDs.
 
 ```bash
 setleds +num
 ```
 
 ### `showkey`
-Keyboard keycodes dikhata hai.
+Shows keyboard keycodes.
 
 ```bash
 sudo showkey
 ```
 
 ### `ntsysv`
-Services ka text menu (RedHat).
+Text menu for services (Red Hat).
 
 ```bash
 sudo ntsysv
@@ -2642,7 +2642,7 @@ apmd
 ```
 
 ### `fbset`
-Framebuffer resolution.
+Shows or sets framebuffer resolution.
 
 ```bash
 fbset
@@ -2653,7 +2653,7 @@ fbset
 ## Package Management
 
 ### `apt`
-Debian/Ubuntu/Kali ka main package manager.
+Main package manager on Debian, Ubuntu and Kali.
 
 ```bash
 sudo apt update
@@ -2664,7 +2664,7 @@ apt search keyword
 ```
 
 ### `apt-get`
-apt ka purana/scripts wala version.
+The older, script-friendly version of apt.
 
 ```bash
 sudo apt-get update
@@ -2673,7 +2673,7 @@ sudo apt-get remove nginx
 ```
 
 ### `aptitude`
-apt ka interactive frontend.
+Interactive frontend for apt.
 
 ```bash
 sudo aptitude install nginx
@@ -2682,7 +2682,7 @@ sudo aptitude search nginx
 ```
 
 ### `dpkg`
-.deb packages direct install/query.
+Installs and queries .deb packages directly.
 
 ```bash
 sudo dpkg -i package.deb
@@ -2691,7 +2691,7 @@ sudo dpkg -r package
 ```
 
 ### `yum`
-RedHat/CentOS ka purana manager.
+Older Red Hat/CentOS package manager.
 
 ```bash
 sudo yum install nginx
@@ -2700,7 +2700,7 @@ sudo yum remove nginx
 ```
 
 ### `dnf`
-yum ka modern replacement (Fedora/RHEL).
+Modern replacement for yum (Fedora/RHEL).
 
 ```bash
 sudo dnf install nginx
@@ -2709,7 +2709,7 @@ sudo dnf remove nginx
 ```
 
 ### `rpm`
-.rpm packages install/query.
+Installs and queries .rpm packages.
 
 ```bash
 rpm -ivh package.rpm
@@ -2718,7 +2718,7 @@ rpm -qi package
 ```
 
 ### `pacman`
-Arch Linux ka package manager.
+Package manager for Arch Linux.
 
 ```bash
 sudo pacman -S nginx
@@ -2727,21 +2727,21 @@ sudo pacman -R nginx
 ```
 
 ### `zypper`
-openSUSE ka manager.
+Package manager for openSUSE.
 
 ```bash
 sudo zypper install nginx
 ```
 
 ### `emerge`
-Gentoo ka manager.
+Package manager for Gentoo.
 
 ```bash
 sudo emerge nginx
 ```
 
 ### `snap`
-Snap packages (Ubuntu).
+Manages Snap packages (Ubuntu).
 
 ```bash
 sudo snap install code
@@ -2750,7 +2750,7 @@ sudo snap remove code
 ```
 
 ### `flatpak`
-Flatpak sandboxed apps.
+Manages sandboxed Flatpak apps.
 
 ```bash
 flatpak install flathub org.app.Name
@@ -2762,16 +2762,16 @@ flatpak list
 ## Scripting & Programming
 
 ### `bash`
-Bash shell: scripts chalata hai.
+The Bash shell: runs scripts.
 
 ```bash
 bash script.sh
-bash -x script.sh  # debug
+bash -x script.sh  # debug trace
 bash -c 'echo hello'
 ```
 
 ### `sh`
-POSIX shell.
+The POSIX shell.
 
 ```bash
 sh script.sh
@@ -2780,7 +2780,7 @@ sh -c 'command'
 ```
 
 ### `python`
-Python interpreter.
+The Python interpreter.
 
 ```bash
 python3 script.py
@@ -2797,17 +2797,17 @@ perl script.pl
 ```
 
 ### `gcc`
-C compiler.
+The C compiler.
 
 ```bash
 gcc -o program program.c
 gcc -Wall -o program program.c
 gcc -O2 -o program program.c
-gcc -g -o program program.c  # gdb ke liye debug symbols
+gcc -g -o program program.c  # debug symbols for gdb
 ```
 
 ### `g++`
-C++ compiler.
+The C++ compiler.
 
 ```bash
 g++ -o prog prog.cpp
@@ -2815,21 +2815,21 @@ g++ -std=c++17 -o prog prog.cpp
 ```
 
 ### `cc`
-C compiler (gcc ka alias).
+The C compiler (alias of gcc).
 
 ```bash
 cc -o prog prog.c
 ```
 
 ### `cpp`
-C preprocessor.
+The C preprocessor.
 
 ```bash
 cpp file.c
 ```
 
 ### `make`
-Makefile se build karta hai.
+Builds a project from a Makefile.
 
 ```bash
 make
@@ -2838,7 +2838,7 @@ make install
 ```
 
 ### `cmake`
-Build files generate karta hai.
+Generates build files.
 
 ```bash
 cmake ..
@@ -2846,42 +2846,42 @@ cmake --build .
 ```
 
 ### `autoconf`
-configure script banata hai.
+Generates a configure script.
 
 ```bash
 autoconf
 ```
 
 ### `automake`
-Makefile.in generate.
+Generates Makefile.in files.
 
 ```bash
 automake --add-missing
 ```
 
 ### `aclocal`
-aclocal.m4 banata hai.
+Generates aclocal.m4.
 
 ```bash
 aclocal
 ```
 
 ### `autoheader`
-config header template banata hai.
+Generates a config header template.
 
 ```bash
 autoheader
 ```
 
 ### `autoreconf`
-Sab autotools dobara chalata hai.
+Re-runs all the autotools.
 
 ```bash
 autoreconf -i
 ```
 
 ### `autoupdate`
-Purane autoconf files update.
+Updates old autoconf files.
 
 ```bash
 autoupdate
@@ -2895,22 +2895,22 @@ bison -d parser.y
 ```
 
 ### `gdb`
-Debugger: programs ko step by step chalao, memory dekho (PWN/RE ke liye must).
+The debugger: step through programs and inspect memory (a must for PWN/RE).
 
 ```bash
 gdb ./a.out
-gdb -q ./a.out  # (andar: break main, run, next, x/20x $sp, info registers)
+gdb -q ./a.out  # inside: break main, run, next, x/20x $sp, info registers
 ```
 
 ### `ldd`
-Binary ki shared libraries dikhata hai.
+Shows the shared libraries a binary depends on.
 
 ```bash
 ldd /bin/ls
 ```
 
 ### `objdump`
-Binary ko disassemble karta hai.
+Disassembles binaries.
 
 ```bash
 objdump -d a.out
@@ -2919,7 +2919,7 @@ objdump -s -j .data a.out
 ```
 
 ### `nm`
-Binary ke symbols/function names.
+Lists symbols (function names) in a binary.
 
 ```bash
 nm a.out
@@ -2927,7 +2927,7 @@ nm -D lib.so
 ```
 
 ### `readelf`
-ELF binary ke headers/sections.
+Shows ELF headers and sections.
 
 ```bash
 readelf -h a.out
@@ -2936,7 +2936,7 @@ readelf -s a.out
 ```
 
 ### `strings`
-Binary mein se readable text nikalta hai. CTF ka pehla step.
+Extracts readable text from binaries. Usually the first step in a CTF.
 
 ```bash
 strings a.out
@@ -2945,28 +2945,28 @@ strings file | grep -i flag
 ```
 
 ### `addr2line`
-Address se source file/line batata hai.
+Maps an address to a source file and line.
 
 ```bash
 addr2line -e a.out 0x401136
 ```
 
 ### `ranlib`
-Static library ka index banata hai.
+Builds the index of a static library.
 
 ```bash
 ranlib libx.a
 ```
 
 ### `ctags`
-Source code ke tags banata hai.
+Generates tags for navigating source code.
 
 ```bash
 ctags -R .
 ```
 
 ### `cscope`
-Source code browse/search.
+Browses and searches source code.
 
 ```bash
 cscope -R
@@ -2993,14 +2993,14 @@ svn commit -m 'msg'
 ```
 
 ### `cvs`
-Purana version control.
+Old version control system.
 
 ```bash
 cvs checkout project
 ```
 
 ### `expect`
-Interactive programs ko automate (prompts ka jawab).
+Automates interactive programs by answering prompts.
 
 ```bash
 expect script.exp
@@ -3011,7 +3011,7 @@ expect script.exp
 ## Backup & Checksums
 
 ### `md5sum`
-File ka MD5 hash nikalta/verify karta hai.
+Computes or verifies MD5 hashes.
 
 ```bash
 md5sum file.txt
@@ -3019,21 +3019,21 @@ md5sum -c sums.md5
 ```
 
 ### `sha256sum`
-SHA-256 hash (md5 se behtar). (Doc mein nahi par bohat kaam ka).
+Computes SHA-256 hashes (stronger than MD5). Not in the source sheet but very useful.
 
 ```bash
 sha256sum file.txt
 ```
 
 ### `sum`
-Purana simple checksum.
+Old simple checksum.
 
 ```bash
 sum file.txt
 ```
 
 ### `hash`
-Shell ka remembered command paths.
+Shows or clears the shell's remembered command paths.
 
 ```bash
 hash
@@ -3041,42 +3041,42 @@ hash -r
 ```
 
 ### `uuencode`
-Binary ko text mein encode karta hai.
+Encodes binary data as text.
 
 ```bash
 uuencode file.bin file.bin > file.uu
 ```
 
 ### `uudecode`
-uuencoded file decode.
+Decodes uuencoded files.
 
 ```bash
 uudecode file.uu
 ```
 
 ### `gzexe`
-Executable ko compress karta hai (self-extracting).
+Compresses an executable into a self-extracting one.
 
 ```bash
 gzexe script.sh
 ```
 
 ### `dump`
-⚠ Filesystem ka backup.
+⚠ Backs up a filesystem.
 
 ```bash
 sudo dump -0u -f backup.dump /dev/sda1
 ```
 
 ### `restore`
-dump ke backup se restore.
+Restores from a dump backup.
 
 ```bash
 sudo restore -rf backup.dump
 ```
 
 ### `rmt`
-Remote tape server (backup).
+Remote tape server used for backups.
 
 ```bash
 /usr/sbin/rmt
@@ -3087,7 +3087,7 @@ Remote tape server (backup).
 ## Help & Misc Utilities
 
 ### `man`
-Manual pages. Kisi bhi command ki poori help.
+Manual pages: full help for any command.
 
 ```bash
 man ls
@@ -3103,7 +3103,7 @@ info bash
 ```
 
 ### `whatis`
-Command ka ek line ka description.
+One-line description of a command.
 
 ```bash
 whatis ls
@@ -3111,7 +3111,7 @@ whatis -w 'passwd*'
 ```
 
 ### `apropos`
-Keyword se commands dhoondta hai.
+Finds commands by keyword.
 
 ```bash
 apropos 'copy file'
@@ -3119,7 +3119,7 @@ apropos -e keyword
 ```
 
 ### `echo`
-Text print karta hai.
+Prints text.
 
 ```bash
 echo 'Hello World'
@@ -3128,7 +3128,7 @@ echo -e 'Line1\nLine2'
 ```
 
 ### `printf`
-Formatted output (echo se zyada control).
+Formatted output with more control than echo.
 
 ```bash
 printf '%s\n' 'Hello'
@@ -3136,7 +3136,7 @@ printf 'Name: %s\nAge: %d\n' 'John' 25
 ```
 
 ### `history`
-Purani commands ki list.
+Lists previously typed commands.
 
 ```bash
 history
@@ -3145,7 +3145,7 @@ history -c
 ```
 
 ### `fc`
-Pichli command edit karke dobara chalata hai.
+Edits and re-runs a previous command.
 
 ```bash
 fc
@@ -3153,7 +3153,7 @@ fc -l
 ```
 
 ### `xargs`
-Input ko arguments bana kar command chalata hai.
+Builds command arguments from input and runs the command.
 
 ```bash
 find . -name '*.txt' | xargs rm
@@ -3162,7 +3162,7 @@ find . -type f | xargs grep 'pattern'
 ```
 
 ### `yes`
-Baar baar 'y' (ya diya hua text) print karta hai.
+Prints 'y' (or given text) over and over.
 
 ```bash
 yes | command
@@ -3170,7 +3170,7 @@ yes n | command
 ```
 
 ### `sleep`
-Kuch der ruk jao.
+Pauses for a while.
 
 ```bash
 sleep 5
@@ -3179,7 +3179,7 @@ sleep 2h
 ```
 
 ### `seq`
-Numbers ki sequence banata hai.
+Generates a sequence of numbers.
 
 ```bash
 seq 1 10
@@ -3187,7 +3187,7 @@ seq 0 5 100
 ```
 
 ### `bc`
-Calculator.
+Command-line calculator.
 
 ```bash
 echo '2^10' | bc
@@ -3202,56 +3202,56 @@ echo '5 3 + p' | dc
 ```
 
 ### `factor`
-Number ke prime factors.
+Prints the prime factors of a number.
 
 ```bash
 factor 360
 ```
 
 ### `units`
-Units convert karta hai.
+Converts between units.
 
 ```bash
 units '10 km' 'miles'
 ```
 
 ### `clear`
-Screen saaf karta hai.
+Clears the screen.
 
 ```bash
 clear
 ```
 
 ### `reset`
-Kharab terminal ko reset karta hai.
+Resets a garbled terminal.
 
 ```bash
 reset
 ```
 
 ### `script`
-Terminal session ko record karta hai.
+Records a terminal session to a file.
 
 ```bash
 script session.log
 ```
 
 ### `scriptreplay`
-Recorded session dobara play.
+Replays a recorded session.
 
 ```bash
 scriptreplay timing.log session.log
 ```
 
 ### `xdg-open`
-File/URL ko default app mein kholta hai.
+Opens a file or URL in the default app.
 
 ```bash
 xdg-open file.pdf
 ```
 
 ### `hexdump`
-Binary ka hex view.
+Shows a hex view of a file.
 
 ```bash
 hexdump -C file.bin
@@ -3259,14 +3259,14 @@ hexdump -C file.bin | head
 ```
 
 ### `iconv`
-Text encoding convert karta hai.
+Converts text encodings.
 
 ```bash
 iconv -f utf-8 -t ascii//TRANSLIT file.txt
 ```
 
 ### `getent`
-Users/groups/hosts databases se entries.
+Reads entries from system databases (users, groups, hosts).
 
 ```bash
 getent passwd
@@ -3274,21 +3274,21 @@ getent group sudo
 ```
 
 ### `ipcs`
-Shared memory/queues/semaphores dikhata hai.
+Shows shared memory, queues and semaphores.
 
 ```bash
 ipcs -a
 ```
 
 ### `ipcrm`
-IPC objects remove karta hai.
+Removes IPC objects.
 
 ```bash
 ipcrm -m 123
 ```
 
 ### `exec`
-Current shell ko kisi command se replace karta hai.
+Replaces the current shell with a command.
 
 ```bash
 exec bash
@@ -3296,119 +3296,119 @@ exec > out.log
 ```
 
 ### `case`
-Bash script mein multi-condition check.
+Multi-way condition in Bash scripts.
 
 ```bash
 case $x in a) echo A;; *) echo other;; esac
 ```
 
 ### `install`
-File copy + permissions set ek saath.
+Copies files and sets permissions in one step.
 
 ```bash
 install -m 755 script /usr/local/bin/
 ```
 
 ### `gs`
-Ghostscript: PDF/PS convert aur compress.
+Ghostscript: converts and compresses PDF/PS files.
 
 ```bash
 gs -sDEVICE=png16m -o out.png in.pdf
 ```
 
 ### `import`
-ImageMagick: screenshot capture.
+ImageMagick: captures a screenshot.
 
 ```bash
 import screenshot.png
 ```
 
 ### `hostid`
-System ka numeric host ID.
+Prints the numeric host ID.
 
 ```bash
 hostid
 ```
 
 ### `domainname`
-NIS domain name.
+Shows or sets the NIS domain name.
 
 ```bash
 domainname
 ```
 
 ### `pinky`
-User info (finger ka halka version).
+Lightweight version of finger.
 
 ```bash
 pinky
 ```
 
 ### `banner`
-Bara text banner banata hai.
+Prints large text banners.
 
 ```bash
 banner hello
 ```
 
 ### `biff`
-Mail notification on/off.
+Turns mail notification on or off.
 
 ```bash
 biff y
 ```
 
 ### `accton`
-Process accounting on/off.
+Turns process accounting on or off.
 
 ```bash
 sudo accton /var/log/pacct
 ```
 
 ### `acpi`
-Battery/power info.
+Shows battery and power information.
 
 ```bash
 acpi -b
 ```
 
 ### `acpid`
-ACPI events daemon.
+The ACPI events daemon.
 
 ```bash
 sudo systemctl status acpid
 ```
 
 ### `amixer`
-Audio volume control.
+Controls audio volume.
 
 ```bash
 amixer set Master 50%
 ```
 
 ### `aplay`
-Audio files play.
+Plays audio files.
 
 ```bash
 aplay sound.wav
 ```
 
 ### `aplaymidi`
-MIDI files play.
+Plays MIDI files.
 
 ```bash
 aplaymidi -p 14 song.mid
 ```
 
 ### `aumix`
-Audio mixer (purana).
+Old audio mixer.
 
 ```bash
 aumix -v 50
 ```
 
 ### `agetty`
-Terminal/login prompt (alternative getty).
+Alternative getty: terminal login prompt.
 
 ```bash
 agetty tty1
@@ -3429,175 +3429,175 @@ mingetty tty1
 ```
 
 ### `chvt`
-Virtual terminal switch.
+Switches virtual terminal.
 
 ```bash
 sudo chvt 2
 ```
 
 ### `cupsd`
-CUPS printing daemon.
+The CUPS printing daemon.
 
 ```bash
 sudo systemctl status cups
 ```
 
 ### `dir`
-ls jaisa directory listing.
+Directory listing similar to ls.
 
 ```bash
 dir
 ```
 
 ### `disable`
-Bash builtin ko disable karta hai.
+Disables a Bash builtin.
 
 ```bash
 enable -n echo
 ```
 
 ### `dosfsck`
-FAT filesystem check.
+Checks a FAT filesystem.
 
 ```bash
 sudo dosfsck /dev/sdb1
 ```
 
 ### `fc-cache`
-Font cache rebuild.
+Rebuilds the font cache.
 
 ```bash
 fc-cache -fv
 ```
 
 ### `fc-list`
-Installed fonts ki list.
+Lists installed fonts.
 
 ```bash
 fc-list
 ```
 
 ### `lilo`
-Purana bootloader.
+Old Linux bootloader.
 
 ```bash
 sudo lilo
 ```
 
 ### `mkbootdisk`
-Bootable disk banata hai.
+Creates a boot disk.
 
 ```bash
 mkbootdisk --device /dev/fd0
 ```
 
 ### `mkinitrd`
-Initrd image banata hai (purana).
+Creates an initrd image (old).
 
 ```bash
 mkinitrd
 ```
 
 ### `mkdosfs`
-FAT filesystem banata hai (mkfs.vfat jaisa).
+Creates a FAT filesystem (like mkfs.vfat).
 
 ```bash
 sudo mkdosfs /dev/sdb1
 ```
 
 ### `fsck.ext2`
-ext2 filesystem check.
+Checks an ext2 filesystem.
 
 ```bash
 sudo fsck.ext2 /dev/sdb1
 ```
 
 ### `fsck.minix`
-Minix filesystem check.
+Checks a Minix filesystem.
 
 ```bash
 sudo fsck.minix /dev/sdb1
 ```
 
 ### `mkfs.ext2`
-ext2 filesystem banata hai.
+Creates an ext2 filesystem.
 
 ```bash
 sudo mkfs.ext2 /dev/sdb1
 ```
 
 ### `mkfs.minix`
-Minix filesystem banata hai.
+Creates a Minix filesystem.
 
 ```bash
 sudo mkfs.minix /dev/sdb1
 ```
 
 ### `mkfs.msdos`
-FAT filesystem banata hai.
+Creates a FAT filesystem.
 
 ```bash
 sudo mkfs.msdos /dev/sdb1
 ```
 
 ### `fdformat`
-Floppy format (purana).
+Formats a floppy disk (legacy).
 
 ```bash
 fdformat /dev/fd0
 ```
 
 ### `lndir`
-Directory tree ke symlinks banata hai.
+Creates symlinks to a whole directory tree.
 
 ```bash
 lndir /src /dst
 ```
 
 ### `symlinks`
-Symbolic links scan/fix karta hai.
+Scans and fixes symbolic links.
 
 ```bash
 symlinks -r .
 ```
 
 ### `resize`
-Terminal ka size set karta hai.
+Sets the terminal size.
 
 ```bash
 resize
 ```
 
 ### `setconsole`
-Console device badalta hai.
+Changes the console device.
 
 ```bash
 setconsole /dev/tty2
 ```
 
 ### `sndconfig`
-Sound card config (purana).
+Sound card configuration (old).
 
 ```bash
 sndconfig
 ```
 
 ### `uuname`
-UUCP naam.
+Lists UUCP system names.
 
 ```bash
 uuname
 ```
 
 ### `uuto`
-UUCP se file bhejna.
+Sends a file via UUCP.
 
 ```bash
 uuto file user
 ```
 
 ### `uupick`
-UUCP se file receive.
+Receives files sent via UUCP.
 
 ```bash
 uupick
@@ -3611,98 +3611,98 @@ uucico
 ```
 
 ### `uulog`
-UUCP logs.
+Shows UUCP logs.
 
 ```bash
 uulog
 ```
 
 ### `dip`
-Dial-up IP.
+Dial-up IP connection tool.
 
 ```bash
 dip
 ```
 
 ### `sliplogin`
-SLIP login.
+SLIP login tool.
 
 ```bash
 sliplogin
 ```
 
 ### `ytalk`
-Multi-user talk.
+Multi-user terminal chat.
 
 ```bash
 ytalk user
 ```
 
 ### `pppstats`
-PPP stats.
+Shows PPP interface statistics.
 
 ```bash
 pppstats
 ```
 
 ### `rwho`
-Network users list (rwho).
+Lists users logged in on the local network.
 
 ```bash
 rwho
 ```
 
 ### `ftpshut`
-FTP server schedule shutdown.
+Schedules an FTP server shutdown.
 
 ```bash
 ftpshut now
 ```
 
 ### `ftpwho`
-FTP users dikhata hai.
+Shows connected FTP users.
 
 ```bash
 ftpwho
 ```
 
 ### `ftpcount`
-FTP connections count.
+Counts active FTP sessions.
 
 ```bash
 ftpcount
 ```
 
 ### `mtoolstest`
-mtools config test.
+Tests the mtools configuration.
 
 ```bash
 mtoolstest
 ```
 
 ### `jed`
-Editor (jed).
+The jed text editor.
 
 ```bash
 jed file.txt
 ```
 
 ### `joe`
-Editor (joe).
+The joe text editor.
 
 ```bash
 joe file.txt
 ```
 
 ### `pico`
-Editor (pico, nano jaisa).
+The pico editor (similar to nano).
 
 ```bash
 pico file.txt
 ```
 
 ### `mmd`
-DOS image mein directory banata hai (mtools).
+Creates a directory inside a DOS image (mtools).
 
 ```bash
 mmd -i disk.img ::dir
@@ -3712,8 +3712,8 @@ mmd -i disk.img ::dir
 
 ## Bonus: CTF / Security One-Liners
 
-### `Pehla look on unknown file`
-Har challenge file par yeh teen commands sabse pehle.
+### `First look at an unknown file`
+Run these three on every challenge file first.
 
 ```bash
 file chall
@@ -3721,8 +3721,8 @@ strings -n 8 chall | grep -i flag
 xxd chall | head
 ```
 
-### `Binary checksec/ELF info`
-Binary ki protections aur sections.
+### `Binary protections / ELF info`
+Check a binary's protections and sections.
 
 ```bash
 readelf -h chall
@@ -3730,83 +3730,83 @@ objdump -M intel -d chall | less
 checksec --file=chall
 ```
 
-### `Library calls trace`
-Crackme mein strcmp argument dekhne ke liye.
+### `Trace library and system calls`
+See strcmp arguments in crackmes.
 
 ```bash
 ltrace ./chall
 strace ./chall
 ```
 
-### `Web server quick share`
-Files transfer ke liye turant HTTP server.
+### `Quick web server for file transfer`
+Instant HTTP server to move files around.
 
 ```bash
 python3 -m http.server 8000
 ```
 
-### `Reverse shell listener`
-Authorized lab/CTF mein listener.
+### `Listener (authorized labs/CTF only)`
+Netcat listener for lab and CTF use.
 
 ```bash
 nc -lvnp 4444
 ```
 
 ### `Base64 encode/decode`
-CTF mein sabse common encoding.
+The most common CTF encoding.
 
 ```bash
 echo 'text' | base64
 echo 'dGV4dAo=' | base64 -d
 ```
 
-### `Hex se text`
-Hex ko bytes mein convert.
+### `Hex to text`
+Convert a hex string to bytes.
 
 ```bash
 echo '666c6167' | xxd -r -p
 ```
 
-### `Recursive search for flag`
-Poori directory mein flag format dhoondo.
+### `Recursive search for a flag`
+Search a whole directory for the flag format.
 
 ```bash
 grep -rn 'flag{' .
 grep -rE 'TAS\{.*\}' .
 ```
 
-### `SUID binaries dhoondo`
-Privilege escalation ke liye.
+### `Find SUID binaries`
+A privilege escalation starting point.
 
 ```bash
 find / -perm -4000 -type f 2>/dev/null
 ```
 
-### `Open ports local`
-Kaun si services chal rahi hain.
+### `Listening ports`
+See which services are running locally.
 
 ```bash
 ss -tulpn
 ```
 
-### `Embedded files nikalo`
-Image/file ke andar chhupi files.
+### `Extract embedded files`
+Find files hidden inside an image or blob.
 
 ```bash
 binwalk -e file.png
 foremost file.bin
 ```
 
-### `Hash nikalo`
-File integrity/identification.
+### `Hash a file`
+File integrity and identification.
 
 ```bash
 sha256sum file
 md5sum file
 ```
 
-### `Ek hi line mein count`
-Sabse zyada repeat hone wali lines.
+### `Count repeated lines`
+Most frequent lines first.
 
 ```bash
 sort file | uniq -c | sort -rn | head
